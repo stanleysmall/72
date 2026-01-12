@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live 72 Hour Clock</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #1a1a1a; /* Dark mode for better battery/eye strain */
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            background: #2d2d2d;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 1.5rem;
+        }
+
+        .time-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4cd964; /* Nice digital green */
+            font-variant-numeric: tabular-nums; /* Keeps numbers from jumping */
+            margin-bottom: 0.5rem;
+        }
+
+        .date-display {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        .footer {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>72 Hours From Now</h1>
+        
+        <div id="clock" class="time-display">Loading...</div>
+        
+        <div id="date" class="date-display"></div>
+
+        <div class="footer">Updates every second</div>
+    </div>
+
+    <script>
+        function updateFutureTime() {
+            const now = new Date();
+            // Add 72 hours (72 * 60 * 60 * 1000 milliseconds)
+            const future = new Date(now.getTime() + (72 * 60 * 60 * 1000));
+
+            // Format Time (HH:MM:SS)
+            const timeString = future.toLocaleTimeString([], {
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit'
+            });
+
+            // Format Date (Day, Month DD, YYYY)
+            const dateString = future.toLocaleDateString([], {
+                weekday: 'long', 
+                month: 'short', 
+                day: 'numeric',
+                year: 'numeric'
+            });
+
+            // Update HTML
+            document.getElementById('clock').textContent = timeString;
+            document.getElementById('date').textContent = dateString;
+        }
+
+        // Run immediately so we don't wait 1 second for first load
+        updateFutureTime();
+
+        // Update every 1000 milliseconds (1 second)
+        setInterval(updateFutureTime, 1000);
+    </script>
+
+</body>
+</html>
